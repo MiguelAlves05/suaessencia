@@ -4,14 +4,18 @@ import com.suaessencia.backend.dto.ProdutoDTO;
 import com.suaessencia.backend.model.Produto;
 import com.suaessencia.backend.service.ProdutoService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
 
+@Validated
 @RestController
 @RequestMapping("/api/produtos")
 @RequiredArgsConstructor
@@ -36,7 +40,7 @@ public class ProdutoController {
      */
     @GetMapping("/{id}")
     public ResponseEntity<Produto> buscar(@PathVariable Long id) {
-        return ResponseEntity.ok(service.buscarPorId(id));
+        return ResponseEntity.ok(service.buscarDisponivelPorId(id));
     }
 
     // ── ROTAS ADMIN (requerem JWT) ────────────────────────────────
@@ -55,7 +59,8 @@ public class ProdutoController {
      * Busca por nome ou descrição (dashboard)
      */
     @GetMapping("/admin/buscar")
-    public ResponseEntity<List<Produto>> buscarPorTermo(@RequestParam String termo) {
+    public ResponseEntity<List<Produto>> buscarPorTermo(
+            @RequestParam @NotBlank @Size(max = 100) String termo) {
         return ResponseEntity.ok(service.buscarPorTermo(termo));
     }
 

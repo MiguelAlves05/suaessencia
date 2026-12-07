@@ -1,0 +1,12 @@
+{
+  "name": "suaessencia-frontend",
+  "private": true,
+  "description": "Build do hero 3D (Three.js). O resto do site é HTML/CSS/JS sem build.",
+  "scripts": {
+    "build:hero": "esbuild js/src/hero3d.js --bundle --minify --format=esm --target=es2020 --outfile=js/hero3d.min.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "0.187.0"
+  }
+}

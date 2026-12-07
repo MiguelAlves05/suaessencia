@@ -1,5 +1,6 @@
 package com.suaessencia.backend.security;
 
+import com.suaessencia.backend.config.AdminUserStore;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,7 +19,10 @@ import java.util.List;
 @RequiredArgsConstructor
 public class JwtFilter extends OncePerRequestFilter {
 
+    private static final int TOKEN_MAX_LEN = 2048;
+
     private final JwtUtil jwtUtil;
+    private final AdminUserStore adminUserStore;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
@@ -28,19 +32,20 @@ public class JwtFilter extends OncePerRequestFilter {
 
         String header = request.getHeader("Authorization");
 
-        if (header != null && header.startsWith("Bearer ")) {
-            String token = header.substring(7);
+        if (header != null && header.startsWith("Bearer ")
+                && SecurityContextHolder.getContext().getAuthentication() == null) {
+            String token = header.substring(7).trim();
 
-            if (jwtUtil.isValido(token)) {
-                String username = jwtUtil.extrairUsername(token);
+            if (!token.isEmpty() && token.length() <= TOKEN_MAX_LEN) {
+                String username = jwtUtil.validarEExtrairUsername(token);
 
-                UsernamePasswordAuthenticationToken auth =
-                        new UsernamePasswordAuthenticationToken(
-                                username,
-                                null,
-                                List.of(new SimpleGrantedAuthority("ROLE_ADMIN"))
-                        );
-                SecurityContextHolder.getContext().setAuthentication(auth);
+                // O usuário do token precisa existir — se o admin for renomeado, tokens antigos deixam de valer
+                if (username != null && adminUserStore.exists(username)) {
+                    UsernamePasswordAuthenticationToken auth =
+                            new UsernamePasswordAuthenticationToken(
+                                    username, null, List.of(new SimpleGrantedAuthority("ROLE_ADMIN")));
+                    SecurityContextHolder.getContext().setAuthentication(auth);
+                }
             }
         }
 

@@ -1,0 +1,15 @@
+# Arquivos que NÃO entram na imagem Docker.
+# A configuração vem só de variáveis de ambiente (docker-compose / painel do host),
+# igual à produção, onde esses .properties não existem (estão no .gitignore).
+src/main/resources/application.properties
+src/main/resources/application-*.properties
+
+# Saída de build e arquivos de IDE
+target/
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+*.log

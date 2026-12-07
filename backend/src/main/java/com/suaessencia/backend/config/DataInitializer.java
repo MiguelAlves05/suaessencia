@@ -1,7 +1,5 @@
 package com.suaessencia.backend.config;
 
-import com.suaessencia.backend.model.Produto;
-import com.suaessencia.backend.repository.ProdutoRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -9,19 +7,21 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-import java.math.BigDecimal;
+import java.util.Set;
+import java.util.UUID;
 
 /**
- * Executa na inicialização para:
- * 1. Criar o usuário admin (armazenado em memória — substitua por banco se quiser multiusuário)
- * 2. Inserir produtos de exemplo se o banco estiver vazio
+ * Executa na inicialização para registrar o usuário admin (em memória).
  */
 @Component
 @RequiredArgsConstructor
 @Slf4j
 public class DataInitializer implements CommandLineRunner {
 
-    private final ProdutoRepository produtoRepo;
+    private static final int SENHA_MIN = 12;
+    private static final Set<String> SENHAS_FRACAS = Set.of(
+            "admin", "admin123", "123456", "12345678", "password", "senha", "senha123", "suaessencia");
+
     private final AdminUserStore adminUserStore;
     private final PasswordEncoder passwordEncoder;
 
@@ -33,9 +33,19 @@ public class DataInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        // Registrar credenciais do admin
-        adminUserStore.register(adminUsername, passwordEncoder.encode(adminPassword));
-        log.info("✅ Admin registrado: {}", adminUsername);
+        if (adminUsername == null || adminUsername.isBlank()) {
+            throw new IllegalStateException("ADMIN_USERNAME não configurado");
+        }
+        if (adminPassword == null || adminPassword.isBlank()) {
+            throw new IllegalStateException("ADMIN_PASSWORD não configurado");
+        }
+        if (adminPassword.length() < SENHA_MIN || SENHAS_FRACAS.contains(adminPassword.toLowerCase())) {
+            log.warn("⚠️  ADMIN_PASSWORD é fraca! Use pelo menos {} caracteres misturando letras, números e símbolos.",
+                    SENHA_MIN);
+        }
 
+        adminUserStore.register(adminUsername, passwordEncoder.encode(adminPassword));
+        adminUserStore.setDummyHash(passwordEncoder.encode(UUID.randomUUID().toString()));
+        log.info("✅ Admin registrado");
     }
 }

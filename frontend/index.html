@@ -1,137 +1,279 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sua Essência Perfumaria</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src https://suaessencia-api.onrender.com https://viacep.com.br; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <title>Sua Essência — Perfumaria e beleza</title>
+  <meta name="description" content="Perfumes árabes e importados, body splash, maquiagem e miniaturas com curadoria da Sua Essência. Monte sua sacola e finalize pelo WhatsApp com Pix ou cartão.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Sua Essência — Perfumaria e beleza">
+  <meta property="og:description" content="Descubra fragrâncias que traduzem personalidade, despertam emoções e tornam cada momento inesquecível.">
+  <meta property="og:image" content="https://res.cloudinary.com/ddsbdwgsk/image/upload/v1788907297/logoOficial_fbupnr.jpg">
+  <link rel="canonical" href="https://suaessenciaperfumaria.com.br/frontend/index.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500">
+  <link rel="preconnect" href="https://suaessencia-api.onrender.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/catalog.css">
   <link rel="icon" type="image/jpeg" href="logoOficial.jpeg">
 </head>
-<body>
+<body data-raiz="">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- NAV -->
-  <nav class="navbar">
-    <div class="nav-inner">
-      <a href="index.html" class="logo">
-        <span class="logo-sua">Sua</span><span class="logo-essencia">Essência</span>
-      </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="index.html" class="active">Catálogo</a></li>
-        <li><a href="pages/quem-somos.html">Quem Somos</a></li>
-        <li><a href="pages/contato.html">Fale Conosco</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-content">
-      <p class="hero-eyebrow">Perfumaria Exclusiva</p>
-      <h1 class="hero-title">Fragrâncias que<br><em>definem quem você é</em></h1>
-      <p class="hero-sub">Curadoria de perfumes árabes, importados e muito mais</p>
-      <a href="#catalogo" class="btn-hero">Explorar Catálogo</a>
-    </div>
-    <div class="hero-deco">
-      <div class="deco-ring deco-ring--1"></div>
-      <div class="deco-ring deco-ring--2"></div>
-      <div class="deco-ring deco-ring--3"></div>
-    </div>
-  </section>
-
-  <!-- CATÁLOGO -->
-  <section class="catalogo-section" id="catalogo">
-    <div class="container">
-
-      <!-- Sidebar filtros -->
-      <aside class="sidebar">
-        <h3 class="sidebar-title">Categorias</h3>
-        <ul class="cat-list" id="catList">
-          <li><button class="cat-btn active" data-cat="todos">Todos</button></li>
-          <li><button class="cat-btn" data-cat="Árabe">Árabes</button></li>
-          <li><button class="cat-btn" data-cat="Importados">Importados</button></li>
-          <li><button class="cat-btn" data-cat="Body Splash">Body Splash</button></li>
-          <li><button class="cat-btn" data-cat="Maquiagem">Maquiagem</button></li>
-          <li><button class="cat-btn" data-cat="Miniaturas">Miniaturas</button></li>
+  <header class="topo sobre-escuro">
+    <div class="topo-inner">
+      <nav aria-label="Principal">
+        <button class="acao menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navPrincipal" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+        <ul class="nav-principal" id="navPrincipal">
+          <li><a href="#colecoes">Coleções</a></li>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="pages/quem-somos.html">Sobre</a></li>
+          <li><a href="pages/contato.html">Contato</a></li>
         </ul>
-
-        <div class="sidebar-divider"></div>
-
-        <h3 class="sidebar-title">Filtrar por</h3>
-        <ul class="cat-list">
-          <li><button class="cat-btn" data-filter="destaque">⭐ Mais Vendidos</button></li>
-          <li><button class="cat-btn" data-filter="promocao">🏷 Promoções</button></li>
-        </ul>
-        <div class="sidebar-divider"></div>
-
-        <h3 class="sidebar-title">Gênero</h3>
-        <ul class="cat-list">
-          <li><button class="cat-btn active" data-genero="todos">Todos</button></li>
-          <li><button class="cat-btn" data-genero="Feminino">♀ Feminino</button></li>
-          <li><button class="cat-btn" data-genero="Masculino">♂ Masculino</button></li>
-          <li><button class="cat-btn" data-genero="Unissex">⚥ Unissex</button></li>
-        </ul>
-      </aside>
-
-      <!-- Main conteúdo -->
-      <main class="catalogo-main">
-        <!-- Barra de busca -->
-        <div class="search-bar">
-          <div class="search-wrap">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            <input type="text" id="searchInput" placeholder="Buscar perfume, nota olfativa...">
-          </div>
-          <span class="results-count" id="resultsCount"></span>
-        </div>
-
-        <!-- Grid -->
-        <div class="products-grid" id="productsGrid">
-          <!-- Preenchido via JS -->
-        </div>
-
-        <div class="empty-state" id="emptyState" style="display:none">
-          <div class="empty-icon">🔍</div>
-          <p>Nenhum produto encontrado</p>
-          <button onclick="resetFiltros()">Limpar filtros</button>
-        </div>
-      </main>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-logo">
-        <span class="logo-sua">Sua</span><span class="logo-essencia">Essência</span>
-        <p>Perfumaria exclusiva com curadoria especial para você.</p>
-      </div>
-      <div class="footer-links">
-        <h4>Navegação</h4>
-        <a href="index.html">Catálogo</a>
-        <a href="pages/quem-somos.html">Quem Somos</a>
-        <a href="pages/contato.html">Fale Conosco</a>
-      </div>
-      <div class="footer-social">
-        <h4>Redes Sociais</h4>
-        <a href="https://www.instagram.com/suaessencia.perfumaria" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="20"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          @suaessencia.perfumaria
+      </nav>
+      <a class="marca" href="index.html">Sua Essência</a>
+      <div class="acoes">
+        <a class="acao" href="#catalogo" data-ver-favoritos aria-label="Ver favoritos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6 12 20l-7.5-7.4A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 7.5 6.3Z"/></svg>
+          <span class="contador" data-contador="favoritos" data-zero="true">0</span>
         </a>
+        <button class="acao" type="button" data-abrir-sacola aria-label="Abrir sacola">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 14H5L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+          <span class="rotulo">Sacola</span>
+          <span class="contador" data-contador="sacola" data-zero="true">0</span>
+        </button>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>© 2025 Sua Essência. Todos os direitos reservados.</p>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- HERO: o título é desenhado também dentro da cena 3D; o vidro o refrata -->
+    <section class="hero" data-hero-escuro aria-labelledby="heroTitulo">
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <h1 class="hero-titulo" id="heroTitulo">
+        <span class="linha">SUA ESSÊNCIA.</span>
+        <span class="linha">SUA IDENTIDADE.</span>
+      </h1>
+      <div class="hero-pe">
+        <p>Descubra fragrâncias que traduzem personalidade, despertam emoções e tornam cada momento inesquecível.</p>
+        <div class="hero-botoes">
+          <a class="btn btn-claro" href="#colecoes">Explorar coleção</a>
+          <a class="btn btn-linha-clara" href="#descobrir">Descobrir sua fragrância</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLEÇÕES: índice editorial -->
+    <section class="colecoes" id="colecoes" aria-labelledby="colecoesTitulo">
+      <div class="container colecoes-grade">
+        <div class="colecoes-intro">
+          <h2 class="titulo-secao" id="colecoesTitulo">Coleções</h2>
+          <p class="lead">Do perfume árabe de longa duração ao body splash do dia a dia. Escolha por onde começar.</p>
+        </div>
+        <ol class="indice" id="indiceColecoes">
+          <li><a href="#catalogo" data-colecao="genero:Feminino"><span class="indice-nome">Femininos</span><span class="indice-desc">Florais, frutados e gourmands</span><span class="indice-qtd" data-qtd></span></a></li>
+          <li><a href="#catalogo" data-colecao="genero:Masculino"><span class="indice-nome">Masculinos</span><span class="indice-desc">Amadeirados, aromáticos e cítricos</span><span class="indice-qtd" data-qtd></span></a></li>
+          <li><a href="#catalogo" data-colecao="genero:Unissex"><span class="indice-nome">Unissex</span><span class="indice-desc">Para quem não escolhe pelo rótulo</span><span class="indice-qtd" data-qtd></span></a></li>
+          <li><a href="#catalogo" data-colecao="cat:Árabe"><span class="indice-nome">Árabes</span><span class="indice-desc">Oud, âmbar e especiarias, com fixação intensa</span><span class="indice-qtd" data-qtd></span></a></li>
+          <li><a href="#catalogo" data-colecao="cat:Importados"><span class="indice-nome">Importados</span><span class="indice-desc">As grandes casas de perfumaria</span><span class="indice-qtd" data-qtd></span></a></li>
+          <li><a href="#catalogo" data-colecao="cat:Body Splash"><span class="indice-nome">Body splash</span><span class="indice-desc">Frescor leve para usar o dia inteiro</span><span class="indice-qtd" data-qtd></span></a></li>
+          <li><a href="#catalogo" data-colecao="cat:Maquiagem"><span class="indice-nome">Maquiagem</span><span class="indice-desc">Pele, olhos e boca</span><span class="indice-qtd" data-qtd></span></a></li>
+          <li><a href="#catalogo" data-colecao="cat:Miniaturas"><span class="indice-nome">Miniaturas</span><span class="indice-desc">Para experimentar, levar na bolsa ou presentear</span><span class="indice-qtd" data-qtd></span></a></li>
+        </ol>
+      </div>
+      <div class="indice-foto" id="indiceFoto" aria-hidden="true"><img alt=""></div>
+    </section>
+
+    <!-- DESTAQUES -->
+    <section class="destaques" id="destaques" aria-labelledby="destaquesTitulo" hidden>
+      <div class="container">
+        <div class="destaques-cabeca">
+          <h2 class="titulo-secao" id="destaquesTitulo">Os preferidos</h2>
+          <div class="abas" role="tablist" aria-label="Vitrine">
+            <button role="tab" type="button" aria-selected="true" data-aba="destaque">Mais vendidos</button>
+            <button role="tab" type="button" aria-selected="false" data-aba="promocao">Ofertas</button>
+            <button role="tab" type="button" aria-selected="false" data-aba="novidades">Novidades</button>
+          </div>
+        </div>
+      </div>
+      <div class="trilho" id="trilho" role="tabpanel" aria-labelledby="destaquesTitulo" tabindex="0"></div>
+    </section>
+
+    <!-- NOTAS OLFATIVAS -->
+    <section class="notas" id="descobrir" aria-labelledby="notasTitulo">
+      <div class="notas-palco">
+        <div class="notas-brilho" aria-hidden="true"></div>
+        <div class="container notas-grade">
+          <div class="notas-cabeca">
+            <h2 class="titulo-secao" id="notasTitulo">Como um perfume se revela na pele</h2>
+            <p>Toda fragrância muda com o tempo. Conhecer as três camadas ajuda a escolher a que combina com você.</p>
+          </div>
+          <ol class="camadas">
+            <li class="camada" data-tom="saida">
+              <h3>Notas de saída</h3>
+              <p class="camada-tempo">Os primeiros 15 minutos</p>
+              <p class="camada-notas">Bergamota, mandarina e pimenta rosa</p>
+              <p class="camada-texto">A primeira impressão: brilhante, cítrica e passageira.</p>
+            </li>
+            <li class="camada" data-tom="coracao">
+              <h3>Notas de coração</h3>
+              <p class="camada-tempo">De 30 minutos a 3 horas</p>
+              <p class="camada-notas">Jasmim, rosa e flor de laranjeira</p>
+              <p class="camada-texto">A personalidade da fragrância aparece aqui.</p>
+            </li>
+            <li class="camada" data-tom="fundo">
+              <h3>Notas de fundo</h3>
+              <p class="camada-tempo">Depois de 3 horas, até o fim do dia</p>
+              <p class="camada-notas">Baunilha, âmbar, sândalo e almíscar</p>
+              <p class="camada-texto">O que fica na pele e na memória de quem passa.</p>
+            </li>
+          </ol>
+          <div class="notas-fim">
+            <p>Ainda não sabe qual é a sua? Conte do que gosta e indicamos três opções.</p>
+            <a class="btn btn-claro" id="btnConsultoria" href="https://wa.me/5516981840032" target="_blank" rel="noopener noreferrer">Pedir uma indicação no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER -->
+    <section class="banner" aria-labelledby="bannerTitulo">
+      <div class="container banner-inner">
+        <h2 id="bannerTitulo">Encontre sua próxima fragrância favorita.</h2>
+        <a class="btn btn-escuro" href="#catalogo">Ver o catálogo completo</a>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="catalogo" id="catalogo" aria-labelledby="catalogoTitulo">
+      <div class="container">
+        <div class="catalogo-cabeca">
+          <h2 class="titulo-secao" id="catalogoTitulo">Catálogo</h2>
+          <div class="busca">
+            <label for="searchInput" class="sr-only">Buscar produtos</label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="searchInput" maxlength="100" placeholder="Buscar por nome, nota ou marca" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="filtros" id="filtros">
+          <div class="filtro-grupo" role="group" aria-label="Categoria">
+            <button type="button" class="chip" data-cat="todos" aria-pressed="true">Tudo</button>
+            <button type="button" class="chip" data-cat="Árabe" aria-pressed="false">Árabes</button>
+            <button type="button" class="chip" data-cat="Importados" aria-pressed="false">Importados</button>
+            <button type="button" class="chip" data-cat="Body Splash" aria-pressed="false">Body splash</button>
+            <button type="button" class="chip" data-cat="Maquiagem" aria-pressed="false">Maquiagem</button>
+            <button type="button" class="chip" data-cat="Miniaturas" aria-pressed="false">Miniaturas</button>
+          </div>
+          <div class="filtro-linha">
+            <div class="filtro-grupo" role="group" aria-label="Para quem">
+              <button type="button" class="chip chip-leve" data-genero="todos" aria-pressed="true">Todos</button>
+              <button type="button" class="chip chip-leve" data-genero="Feminino" aria-pressed="false">Feminino</button>
+              <button type="button" class="chip chip-leve" data-genero="Masculino" aria-pressed="false">Masculino</button>
+              <button type="button" class="chip chip-leve" data-genero="Unissex" aria-pressed="false">Unissex</button>
+            </div>
+            <div class="filtro-grupo" role="group" aria-label="Mostrar só">
+              <button type="button" class="chip chip-leve" data-filter="destaque" aria-pressed="false">Mais vendidos</button>
+              <button type="button" class="chip chip-leve" data-filter="promocao" aria-pressed="false">Em oferta</button>
+              <button type="button" class="chip chip-leve" data-filter="favoritos" aria-pressed="false">Meus favoritos</button>
+            </div>
+            <div class="filtro-selects">
+              <label class="sr-only" for="precoMax">Preço máximo</label>
+              <select id="precoMax">
+                <option value="">Qualquer preço</option>
+                <option value="100">Até R$ 100</option>
+                <option value="200">Até R$ 200</option>
+                <option value="350">Até R$ 350</option>
+                <option value="500">Até R$ 500</option>
+              </select>
+              <label class="sr-only" for="ordem">Ordenar</label>
+              <select id="ordem">
+                <option value="">Em destaque</option>
+                <option value="menor">Menor preço</option>
+                <option value="maior">Maior preço</option>
+                <option value="novos">Mais recentes</option>
+                <option value="nome">Nome, de A a Z</option>
+              </select>
+            </div>
+          </div>
+          <p class="resultado" id="resultsCount" aria-live="polite"></p>
+        </div>
+
+        <div class="grade" id="productsGrid" aria-busy="true"></div>
+
+        <div class="vazio" id="emptyState" hidden>
+          <p>Nenhum produto com esses filtros.</p>
+          <button class="btn btn-linha" id="btnLimparFiltros" type="button">Limpar filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTÓRIA -->
+    <section class="historia" aria-labelledby="historiaTitulo">
+      <div class="container historia-grade">
+        <figure class="historia-foto">
+          <img src="https://res.cloudinary.com/ddsbdwgsk/image/upload/v1788907297/logoOficial_fbupnr.jpg" alt="Logotipo da Sua Essência" loading="lazy" referrerpolicy="no-referrer" data-parallax>
+        </figure>
+        <div class="historia-texto">
+          <h2 class="titulo-secao" id="historiaTitulo">Mais do que fragrâncias. Uma expressão de quem você é.</h2>
+          <p>Acreditamos que cada pessoa possui uma essência única. Nossa missão é conectar pessoas a fragrâncias e produtos que representam sua personalidade, despertam sentimentos e transformam pequenos momentos em experiências especiais.</p>
+          <a class="link-sublinhado" href="pages/quem-somos.html">Conheça a nossa história</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape-grade">
+        <h2>Perfumaria com curadoria e atendimento de perto, do primeiro borrifo à entrega.</h2>
+        <div>
+          <h3>Loja</h3>
+          <ul>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#colecoes">Coleções</a></li>
+            <li><a href="#destaques">Mais vendidos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Sua Essência</h3>
+          <ul>
+            <li><a href="pages/quem-somos.html">Sobre nós</a></li>
+            <li><a href="pages/contato.html">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Atendimento</h3>
+          <ul>
+            <li><a href="https://wa.me/5516981840032" target="_blank" rel="noopener noreferrer">WhatsApp (16) 98184-0032</a></li>
+            <li><a href="https://www.instagram.com/suaessencia.perfumaria" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="rodape-marca" aria-hidden="true">Sua Essência</p>
+      <div class="rodape-base">
+        <span>© 2026 Sua Essência. Todos os direitos reservados.</span>
+        <span>Pagamento por Pix ou cartão de crédito, combinado no WhatsApp.</span>
+      </div>
     </div>
   </footer>
 
+  <a class="atendimento" href="https://wa.me/5516981840032" target="_blank" rel="noopener noreferrer" aria-label="Atendimento pelo WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35ZM12 0C5.37 0 0 5.37 0 12c0 2.63.85 5.06 2.28 7.04L.79 23.21l4.33-1.38A11.95 11.95 0 0 0 12 24c6.63 0 12-5.37 12-12S18.63 0 12 0Z"/></svg>
+    <span class="rotulo">Atendimento</span>
+  </a>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="js/api.js"></script>
+  <script src="js/loja.js"></script>
   <script src="js/catalog.js"></script>
-  <script src="js/nav.js"></script>
+  <script type="module" src="js/hero3d.min.js"></script>
 </body>
 </html>

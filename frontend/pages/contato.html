@@ -1,184 +1,128 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fale Conosco — Sua Essência</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src https://suaessencia-api.onrender.com https://viacep.com.br; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <title>Contato — Sua Essência</title>
+  <meta name="description" content="Fale com a Sua Essência pelo WhatsApp ou Instagram: dúvidas, indicações de perfume e pedidos.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://suaessenciaperfumaria.com.br/frontend/pages/contato.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://suaessencia-api.onrender.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/global.css">
-  <style>
-    .page-hero { background: linear-gradient(135deg, var(--vinho-dark), var(--vinho)); padding: 80px 24px 64px; text-align: center; }
-    .page-hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; color: var(--branco); }
-    .page-hero h1 em { color: var(--dourado); font-style: italic; }
-    .page-hero p { color: rgba(255,255,255,.55); margin-top: 12px; font-size: .9rem; }
-
-    .contato-section { padding: 80px 24px; max-width: 1100px; margin: 0 auto; }
-    .contato-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-
-    /* Info */
-    .contato-info h2 { font-family: var(--font-display); font-size: 1.8rem; font-weight: 400; color: var(--vinho); margin-bottom: 20px; }
-    .contato-info p { font-size: .9rem; color: var(--texto-md); line-height: 1.8; margin-bottom: 32px; }
-    .canal {
-      display: flex; align-items: center; gap: 14px;
-      padding: 16px; background: var(--branco);
-      border-radius: var(--radius-lg); margin-bottom: 12px;
-      box-shadow: var(--shadow-sm); text-decoration: none;
-      transition: var(--trans); color: var(--texto);
-    }
-    .canal:hover { transform: translateX(4px); box-shadow: var(--shadow-md); }
-    .canal-icon {
-      width: 44px; height: 44px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem; flex-shrink: 0;
-    }
-    .canal-icon.whats { background: #e8fdf0; }
-    .canal-icon.insta { background: #fdf0f8; }
-    .canal-text strong { display: block; font-size: .88rem; color: var(--texto); }
-    .canal-text span { font-size: .78rem; color: var(--texto-lt); }
-
-    /* Formulário */
-    .contato-form-card {
-      background: var(--branco);
-      border-radius: var(--radius-lg);
-      padding: 40px; box-shadow: var(--shadow-md);
-    }
-    .contato-form-card h3 { font-family: var(--font-display); font-size: 1.4rem; color: var(--vinho); margin-bottom: 24px; }
-    .form-group { margin-bottom: 18px; }
-    .form-group label {
-      display: block; font-size: .75rem; letter-spacing: .12em;
-      text-transform: uppercase; color: var(--texto-lt);
-      margin-bottom: 7px; font-weight: 500;
-    }
-    .form-group input, .form-group textarea, .form-group select {
-      width: 100%; padding: 11px 14px;
-      border: 1.5px solid var(--bege-dark);
-      border-radius: var(--radius); background: var(--areia-lt);
-      font-family: var(--font-body); font-size: .9rem;
-      color: var(--texto); outline: none; transition: var(--trans);
-    }
-    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
-      border-color: var(--dourado); background: var(--branco);
-      box-shadow: 0 0 0 3px rgba(201,168,76,.1);
-    }
-    .form-group textarea { resize: vertical; min-height: 110px; }
-    .btn-enviar {
-      width: 100%; padding: 13px;
-      background: var(--vinho); color: var(--branco);
-      border: none; border-radius: var(--radius);
-      font-family: var(--font-body); font-size: .82rem;
-      letter-spacing: .14em; text-transform: uppercase;
-      cursor: pointer; transition: var(--trans);
-    }
-    .btn-enviar:hover { background: var(--vinho-lt); }
-    .form-success {
-      display: none; text-align: center; padding: 20px;
-      color: #27ae60; font-size: .9rem;
-    }
-
-    @media(max-width:768px){ .contato-grid { grid-template-columns: 1fr; gap: 40px; } }
-  </style>
+  <link rel="stylesheet" href="../css/catalog.css">
+  <link rel="stylesheet" href="../css/paginas.css">
+  <link rel="icon" type="image/jpeg" href="../logoOficial.jpeg">
 </head>
-<body>
-  <nav class="navbar">
-    <div class="nav-inner">
-      <a href="../index.html" class="logo">
-        <span class="logo-sua">Sua</span><span class="logo-essencia">Essência</span>
-      </a>
-      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="../index.html">Catálogo</a></li>
-        <li><a href="quem-somos.html">Quem Somos</a></li>
-        <li><a href="contato.html" class="active">Fale Conosco</a></li>
-      </ul>
-    </div>
-  </nav>
+<body data-raiz="../">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <div class="page-hero">
-    <h1>Fale <em>Conosco</em></h1>
-    <p>Estamos aqui para ajudar você a encontrar a fragrância perfeita</p>
-  </div>
-
-  <section class="contato-section">
-    <div class="contato-grid">
-      <div class="contato-info">
-        <h2>Entre em contato</h2>
-        <p>Tem dúvidas sobre algum produto, quer saber mais sobre uma fragrância ou simplesmente quer conversar sobre perfumes? Fale conosco pelos canais abaixo:</p>
-
-        <a class="canal" href="https://wa.me/5516981840032" target="_blank">
-          <div class="canal-icon whats">💬</div>
-          <div class="canal-text">
-            <strong>WhatsApp</strong>
-            <span>Resposta rápida • Atendimento personalizado</span>
-          </div>
+  <header class="topo">
+    <div class="topo-inner">
+      <nav aria-label="Principal">
+        <button class="acao menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navPrincipal" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+        <ul class="nav-principal" id="navPrincipal">
+          <li><a href="../index.html#colecoes">Coleções</a></li>
+          <li><a href="../index.html#catalogo">Catálogo</a></li>
+          <li><a href="quem-somos.html">Sobre</a></li>
+          <li><a href="contato.html" aria-current="page">Contato</a></li>
+        </ul>
+      </nav>
+      <a class="marca" href="../index.html">Sua Essência</a>
+      <div class="acoes">
+        <a class="acao" href="../index.html#favoritos" data-ver-favoritos aria-label="Ver favoritos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6 12 20l-7.5-7.4A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 7.5 6.3Z"/></svg>
+          <span class="contador" data-contador="favoritos" data-zero="true">0</span>
         </a>
-        <a class="canal" href="https://www.instagram.com/suaessencia.perfumaria" target="_blank">
-          <div class="canal-icon insta">📸</div>
-          <div class="canal-text">
-            <strong>Instagram</strong>
-            <span>@suaessencia.perfumaria • Novidades e lançamentos</span>
-          </div>
-        </a>
+        <button class="acao" type="button" data-abrir-sacola aria-label="Abrir sacola">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 14H5L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+          <span class="rotulo">Sacola</span>
+          <span class="contador" data-contador="sacola" data-zero="true">0</span>
+        </button>
       </div>
+    </div>
+  </header>
 
-      <div class="contato-form-card">
-        <h3>Envie sua mensagem</h3>
-        <form id="contatoForm">
-          <div class="form-group">
-            <label>Seu nome</label>
-            <input type="text" placeholder="Como posso te chamar?" required>
-          </div>
-          <div class="form-group">
-            <label>Assunto</label>
-            <select>
-              <option value="">Selecione um assunto</option>
+  <main id="conteudo">
+    <div class="container">
+      <div class="abertura">
+        <h1>Fale com a gente</h1>
+        <p class="lead">Dúvidas sobre um produto, entrega ou uma indicação de perfume. A conversa acontece pelo WhatsApp.</p>
+      </div>
+      <div class="contato">
+        <ul class="canais">
+          <li><a href="https://wa.me/5516981840032" target="_blank" rel="noopener noreferrer"><strong>WhatsApp</strong><span>(16) 98184-0032, pedidos e atendimento</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://www.instagram.com/suaessencia.perfumaria" target="_blank" rel="noopener noreferrer"><strong>Instagram</strong><span>@suaessencia.perfumaria, lançamentos e novidades</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+        <form class="formulario" id="contatoForm" novalidate>
+          <h2>Escreva sua mensagem</h2>
+          <div class="campo"><label for="cNome">Seu nome</label><input id="cNome" autocomplete="name" required maxlength="100"></div>
+          <div class="campo">
+            <label for="cAssunto">Assunto</label>
+            <select id="cAssunto">
+              <option value="">Escolha um assunto</option>
               <option>Dúvida sobre produto</option>
-              <option>Informações sobre entrega</option>
-              <option>Sugestão</option>
+              <option>Indicação de perfume</option>
+              <option>Entrega e frete</option>
+              <option>Pedido já feito</option>
               <option>Outro</option>
             </select>
           </div>
-          <div class="form-group">
-            <label>Mensagem</label>
-            <textarea placeholder="Escreva sua mensagem aqui..." required></textarea>
-          </div>
-          <button type="submit" class="btn-enviar">Enviar via WhatsApp</button>
+          <div class="campo"><label for="cMsg">Mensagem</label><textarea id="cMsg" required maxlength="1000"></textarea><p class="ajuda" id="cErro" aria-live="polite"></p></div>
+          <button type="submit" class="btn btn-escuro btn-largo">Enviar pelo WhatsApp</button>
         </form>
-        <div class="form-success" id="formSuccess">✅ Mensagem preparada! Abrindo WhatsApp...</div>
       </div>
     </div>
-  </section>
+  </main>
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-logo">
-        <span class="logo-sua">Sua</span><span class="logo-essencia">Essência</span>
-        <p>Perfumaria exclusiva com curadoria especial para você.</p>
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape-grade">
+        <h2>Perfumaria com curadoria e atendimento de perto, do primeiro borrifo à entrega.</h2>
+        <div>
+          <h3>Loja</h3>
+          <ul>
+            <li><a href="../index.html#catalogo">Catálogo</a></li>
+            <li><a href="../index.html#colecoes">Coleções</a></li>
+            <li><a href="../index.html#destaques">Mais vendidos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Sua Essência</h3>
+          <ul>
+            <li><a href="quem-somos.html">Sobre nós</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Atendimento</h3>
+          <ul>
+            <li><a href="https://wa.me/5516981840032" target="_blank" rel="noopener noreferrer">WhatsApp (16) 98184-0032</a></li>
+            <li><a href="https://www.instagram.com/suaessencia.perfumaria" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-links">
-        <h4>Navegação</h4>
-        <a href="../index.html">Catálogo</a>
-        <a href="quem-somos.html">Quem Somos</a>
-        <a href="contato.html">Fale Conosco</a>
-      </div>
-      <div class="footer-social">
-        <h4>Instagram</h4>
-        <a href="https://www.instagram.com/suaessencia.perfumaria" target="_blank">@suaessencia.perfumaria</a>
+      <p class="rodape-marca" aria-hidden="true">Sua Essência</p>
+      <div class="rodape-base">
+        <span>© 2026 Sua Essência. Todos os direitos reservados.</span>
+        <span>Pagamento por Pix ou cartão de crédito, combinado no WhatsApp.</span>
       </div>
     </div>
-    <div class="footer-bottom"><p>© 2026 Sua Essência. Todos os direitos reservados.</p></div>
   </footer>
 
-  <script src="../js/nav.js"></script>
-  <script>
-    document.getElementById('contatoForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const nome = this.querySelector('input[type=text]').value;
-      const assunto = this.querySelector('select').value;
-      const msg = this.querySelector('textarea').value;
-      const texto = `Olá! Meu nome é *${nome}*.\n*Assunto:* ${assunto || 'Contato geral'}\n\n${msg}`;
-      document.getElementById('formSuccess').style.display = 'block';
-      setTimeout(() => window.open(`https://wa.me/5516981840032?text=${encodeURIComponent(texto)}`, '_blank'), 800);
-    });
-  </script>
+  <a class="atendimento" href="https://wa.me/5516981840032" target="_blank" rel="noopener noreferrer" aria-label="Atendimento pelo WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35ZM12 0C5.37 0 0 5.37 0 12c0 2.63.85 5.06 2.28 7.04L.79 23.21l4.33-1.38A11.95 11.95 0 0 0 12 24c6.63 0 12-5.37 12-12S18.63 0 12 0Z"/></svg>
+    <span class="rotulo">Atendimento</span>
+  </a>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/loja.js"></script>
+  <script src="../js/contato.js"></script>
 </body>
 </html>

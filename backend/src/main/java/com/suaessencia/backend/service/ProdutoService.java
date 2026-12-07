@@ -1,6 +1,7 @@
 package com.suaessencia.backend.service;
 
 import com.suaessencia.backend.dto.ProdutoDTO;
+import com.suaessencia.backend.exception.ProdutoNaoEncontradoException;
 import com.suaessencia.backend.model.Produto;
 import com.suaessencia.backend.repository.ProdutoRepository;
 import lombok.RequiredArgsConstructor;
@@ -21,9 +22,16 @@ public class ProdutoService {
         return repo.findByDisponivelTrueOrderByDestaqueDescCriadoEmDesc();
     }
 
+    /** Detalhe público: produtos indisponíveis não são revelados. */
+    public Produto buscarDisponivelPorId(Long id) {
+        return repo.findById(id)
+                .filter(p -> Boolean.TRUE.equals(p.getDisponivel()))
+                .orElseThrow(() -> new ProdutoNaoEncontradoException(id));
+    }
+
     public Produto buscarPorId(Long id) {
         return repo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Produto não encontrado: " + id));
+                .orElseThrow(() -> new ProdutoNaoEncontradoException(id));
     }
 
     // ── LEITURA (admin) ───────────────────────────────────────────
@@ -33,7 +41,7 @@ public class ProdutoService {
     }
 
     public List<Produto> buscarPorTermo(String termo) {
-        return repo.buscarPorTermo(termo);
+        return repo.buscarPorTermo(termo.trim());
     }
 
     // ── ESCRITA (admin) ───────────────────────────────────────────
@@ -54,7 +62,7 @@ public class ProdutoService {
     @Transactional
     public void deletar(Long id) {
         if (!repo.existsById(id)) {
-            throw new RuntimeException("Produto não encontrado: " + id);
+            throw new ProdutoNaoEncontradoException(id);
         }
         repo.deleteById(id);
     }
@@ -69,18 +77,22 @@ public class ProdutoService {
     // ── MAPEAMENTO ────────────────────────────────────────────────
 
     private Produto dtoToEntity(Produto p, ProdutoDTO dto) {
-        p.setNome(dto.getNome());
+        p.setNome(dto.getNome().trim());
         p.setCategoria(dto.getCategoria());
         p.setPreco(dto.getPreco());
         p.setPrecoAnt(dto.getPrecoAnt());
-        p.setDescricao(dto.getDescricao());
-        p.setImagemUrl(dto.getImagemUrl());
-        p.setImagemUrl2(dto.getImagemUrl2());
-        p.setImagemUrl3(dto.getImagemUrl3());
-        p.setGenero(dto.getGenero());
+        p.setDescricao(vazioParaNull(dto.getDescricao()));
+        p.setImagemUrl(vazioParaNull(dto.getImagemUrl()));
+        p.setImagemUrl2(vazioParaNull(dto.getImagemUrl2()));
+        p.setImagemUrl3(vazioParaNull(dto.getImagemUrl3()));
+        p.setGenero(vazioParaNull(dto.getGenero()));
         p.setDestaque(dto.getDestaque() != null ? dto.getDestaque() : false);
         p.setPromocao(dto.getPromocao() != null ? dto.getPromocao() : false);
         p.setDisponivel(dto.getDisponivel() != null ? dto.getDisponivel() : true);
         return p;
+    }
+
+    private static String vazioParaNull(String s) {
+        return (s == null || s.isBlank()) ? null : s.trim();
     }
 }

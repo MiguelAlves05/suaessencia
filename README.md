@@ -1,6 +1,6 @@
 # 🌹 Sua Essência — Catálogo de Perfumes
 
-> Catálogo digital para a perfumaria **Sua Essência** — desenvolvido com HTML/CSS/JS, Spring Boot, MySQL e Docker.
+> Catálogo digital para a perfumaria **Sua Essência** — desenvolvido com HTML/CSS/JS, Spring Boot, PostgreSQL e Docker.
 
 ---
 
@@ -23,12 +23,16 @@ suaessencia/
 ├── frontend/
 │   ├── index.html               ← Catálogo público
 │   ├── css/
-│   │   ├── global.css           ← Design system (cores, navbar, footer)
-│   │   └── catalog.css          ← Estilos do catálogo e cards
+│   │   ├── global.css           ← Sistema visual (cores, tipo, cabeçalho, sacola, cartões, rodapé)
+│   │   ├── catalog.css          ← Home: hero, coleções, notas olfativas, catálogo
+│   │   └── paginas.css          ← Produto, Quem somos, Contato
 │   ├── js/
 │   │   ├── api.js               ← Comunicação com o backend (JWT + REST)
-│   │   ├── catalog.js           ← Lógica do catálogo, filtros e busca
-│   │   └── nav.js               ← Menu mobile
+│   │   ├── loja.js              ← Sacola, favoritos, cabeçalho e cartões (todas as páginas)
+│   │   ├── catalog.js           ← Home: coleções, vitrine, notas, filtros e busca
+│   │   ├── src/hero3d.js        ← Frasco 3D do hero (fonte)
+│   │   └── hero3d.min.js        ← Bundle gerado por `npm run build:hero`
+│   ├── vendor/                  ← GSAP + ScrollTrigger
 │   └── pages/
 │       ├── produto.html         ← Página de detalhe com galeria de fotos
 │       ├── quem-somos.html      ← Página institucional
@@ -37,6 +41,7 @@ suaessencia/
 │
 ├── backend/
 │   ├── Dockerfile
+│   ├── .dockerignore            ← Mantém .properties locais e target/ fora da imagem
 │   ├── pom.xml
 │   └── src/main/java/com/suaessencia/backend/
 │       ├── BackendApplication.java
@@ -61,7 +66,7 @@ suaessencia/
 │           ├── AdminUserStore.java
 │           └── DataInitializer.java
 │
-├── docker-compose.yml           ← MySQL + Backend juntos
+├── docker-compose.yml           ← PostgreSQL + Backend juntos
 ├── .gitignore
 └── README.md
 ```
@@ -93,15 +98,33 @@ suaessencia/
 
 ---
 
-## 🎨 Paleta de Cores
+## 🎨 Identidade visual
 
 | Nome | Hex | Uso |
 |------|-----|-----|
-| Vinho | `#5C1520` | Primária, navbar, botões |
-| Dourado | `#C9A84C` | Acentos, logo, destaques |
-| Bronze | `#9A6B3A` | Texto secundário, categorias |
-| Areia | `#F5EFE4` | Fundo principal |
-| Bege | `#E8DCC8` | Bordas, fundos alternativos |
+| Preto | `#000000` | Hero, notas olfativas, história, rodapé |
+| Marfim | `#F2EBDF` | Fundo principal |
+| Cetim | `#E4D6C2` | Fundos de foto, estados ativos |
+| Champagne | `#C9A96B` | Destaques, contadores |
+| Rose gold | `#B7737A` | Favoritos, acentos |
+| Âmbar | `#B5743A` | Brilhos e banner |
+| Tinta | `#1B1713` | Texto sobre claro |
+
+Tipografia: **Bodoni Moda** (títulos) e **Instrument Sans** (texto), via Google Fonts.
+
+### Frontend: build do hero 3D
+
+O frasco 3D do hero usa Three.js e fica em `frontend/js/src/hero3d.js`. O arquivo servido é o bundle `frontend/js/hero3d.min.js`, gerado assim:
+
+```bash
+cd frontend
+npm install
+npm run build:hero
+```
+
+GSAP e ScrollTrigger ficam em `frontend/vendor/` (servidos pelo próprio site, por causa da CSP `script-src 'self'`). O resto do frontend continua sem build.
+
+A sacola e os favoritos ficam no `localStorage` do navegador. O pedido segue pelo WhatsApp com itens, subtotal, CEP (endereço consultado no ViaCEP) e forma de pagamento.
 
 ---
 
@@ -109,15 +132,15 @@ suaessencia/
 
 | Camada | Tecnologia |
 |--------|-----------|
-| Frontend | HTML5, CSS3, JavaScript (Vanilla) |
+| Frontend | HTML5, CSS3, JavaScript (Vanilla), Three.js (hero 3D), GSAP + ScrollTrigger |
 | Backend | Java 17, Spring Boot 3.4.1 |
 | Segurança | Spring Security + JWT (jjwt 0.12.6) |
-| Banco de Dados | MySQL 8.0 |
+| Banco de Dados | PostgreSQL 16 |
 | ORM | Hibernate / Spring Data JPA |
 | Containerização | Docker + Docker Compose |
 | Imagens | Cloudinary |
-| Deploy Backend | Railway |
-| Deploy Frontend | Vercel |
+| Deploy Backend | Render (Docker) |
+| Deploy Frontend | GitHub Pages (domínio próprio) |
 
 ---
 
@@ -152,12 +175,11 @@ git clone https://github.com/MiguelAlves05/suaessencia.git
 cd suaessencia
 ```
 
-**2. Crie o `application.properties`:**
+**2. Crie o `.env` com os segredos:**
 ```bash
-cp backend/src/main/resources/application.example.properties \
-   backend/src/main/resources/application.properties
+cp .env.example .env
 ```
-Edite o arquivo com suas credenciais.
+Edite o arquivo e troque todos os valores (gere segredos com `openssl rand -base64 48`).
 
 **3. Suba com Docker:**
 ```bash
@@ -175,46 +197,64 @@ http://127.0.0.1:5500/frontend/index.html
 ```
 http://127.0.0.1:5500/frontend/pages/admin.html
 ```
-- Usuário: `admin`
-- Senha: definida no `application.properties`
+- Usuário e senha: os valores de `ADMIN_USERNAME` e `ADMIN_PASSWORD` no `.env`
+
+> No Docker, o backend lê a configuração **só** das variáveis de ambiente do `docker-compose.yml`/`.env`.
+> Os arquivos `application*.properties` ficam fora da imagem (`backend/.dockerignore`), assim nenhuma senha local vai parar dentro dela.
 
 ---
 
 ## ☁️ Deploy em Produção
 
-### Backend → Railway
-1. Crie um projeto no [railway.app](https://railway.app)
-2. Adicione o plugin MySQL
-3. Configure as variáveis de ambiente:
+### Backend → Render
+1. Crie um **Web Service** no [render.com](https://render.com) apontando para este repositório, com **Root Directory** `backend` e ambiente **Docker** (usa o `backend/Dockerfile`)
+2. Crie um banco **PostgreSQL** no Render
+3. Configure as variáveis de ambiente do serviço:
 
 | Variável | Valor |
 |----------|-------|
-| `SPRING_DATASOURCE_URL` | URL gerada pelo Railway |
-| `SPRING_DATASOURCE_USERNAME` | Usuário MySQL do Railway |
-| `SPRING_DATASOURCE_PASSWORD` | Senha MySQL do Railway |
-| `JWT_SECRET` | Chave secreta longa e aleatória |
-| `ADMIN_USERNAME` | admin |
-| `ADMIN_PASSWORD` | Senha forte |
-| `CORS_ALLOWED_ORIGINS` | URL do Vercel |
-| `SPRING_PROFILES_ACTIVE` | prod |
+| `SPRING_DATASOURCE_URL` | `jdbc:postgresql://HOST:5432/BANCO` (use a *Internal Database URL* trocando `postgresql://` por `jdbc:postgresql://` e sem usuário/senha) |
+| `SPRING_DATASOURCE_USERNAME` | Usuário do PostgreSQL |
+| `SPRING_DATASOURCE_PASSWORD` | Senha do PostgreSQL |
+| `JWT_SECRET` | Chave aleatória com 32+ caracteres (`openssl rand -base64 48`) |
+| `ADMIN_USERNAME` | Usuário do admin |
+| `ADMIN_PASSWORD` | Senha forte (12+ caracteres) |
+| `CORS_ALLOWED_ORIGINS` | `https://suaessenciaperfumaria.com.br,https://www.suaessenciaperfumaria.com.br` |
+| `TRUST_PROXY` | `true` (o Render fica atrás de um proxy; ver "Segurança") |
 
-### Frontend → Vercel
-1. Importe o repositório no [vercel.com](https://vercel.com)
-2. Defina o **Root Directory** como `frontend`
-3. Em `js/api.js`, atualize:
-```js
-const API_BASE = 'https://SUA-URL.railway.app';
-```
+A porta vem da variável `PORT`, que o próprio Render define. Os arquivos `application*.properties` não vão para a imagem: em produção tudo vem dessas variáveis.
+
+### Frontend → GitHub Pages
+1. Em **Settings → Pages** do repositório, publique a branch `main` (pasta raiz)
+2. O arquivo `CNAME` aponta o domínio `suaessenciaperfumaria.com.br`; o `index.html` da raiz redireciona para `frontend/index.html`
+3. A URL da API fica em `frontend/js/api.js` (`API_BASE`) e também no `connect-src` da CSP de cada página HTML. Se a URL do Render mudar, atualize os dois
+
+> Para testar o frontend contra o backend local (Docker), troque temporariamente `API_BASE` para `http://localhost:8080` e adicione essa origem ao `connect-src` da página.
 
 ---
 
 ## 🔑 Segurança
 
-- Senhas armazenadas com **BCrypt**
-- Autenticação via **JWT** com expiração de 24h
-- Rotas admin protegidas no backend — não apenas no frontend
-- `application.properties` no `.gitignore` — nunca sobe ao GitHub
-- CORS configurado para aceitar apenas origens autorizadas
+**Backend**
+- Senhas com **BCrypt** (custo 12) e comparação em tempo constante (não revela se o usuário existe)
+- **JWT** HS256 com issuer/audience validados, segredo mínimo de 32 bytes e expiração configurável
+- Rotas admin (inclusive `GET /api/produtos/admin/**`) exigem token; rotas não mapeadas são negadas
+- **Limite de tentativas de login**: 5 falhas por IP / 20 por usuário a cada 15 min → HTTP 429. O IP só é lido do `X-Forwarded-For` com `TRUST_PROXY=true` (atrás de proxy, como no Render); sem isso, usa o IP da conexão, que não pode ser forjado
+- **CORS** restrito às origens em `CORS_ALLOWED_ORIGINS` (curinga `*` é recusado)
+- Validação rígida de entrada: categorias/gêneros em lista fechada, imagens só `https://`, limites de tamanho
+- Corpo de requisição limitado a 64 KB; erros nunca expõem stack trace ou mensagens internas
+- Cabeçalhos: HSTS, CSP, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`
+- Produtos indisponíveis não são expostos na API pública
+
+**Frontend**
+- Todo dado vindo da API é escapado antes de ir para o HTML (anti-XSS)
+- **Content-Security-Policy** sem scripts inline (`script-src 'self'`)
+- Token guardado em `sessionStorage` e descartado ao expirar ou ao receber 401
+- Links externos com `rel="noopener noreferrer"`
+
+**Segredos**
+- `application.properties` e `.env` no `.gitignore`; use `.env.example` como modelo
+- `application*.properties` também no `backend/.dockerignore`: nunca entram na imagem Docker
 
 ---
 
