@@ -110,7 +110,7 @@ suaessencia/
 | Âmbar | `#B5743A` | Brilhos e banner |
 | Tinta | `#1B1713` | Texto sobre claro |
 
-Tipografia: **Bodoni Moda** (títulos) e **Instrument Sans** (texto), via Google Fonts.
+Tipografia: **Inter** (títulos e texto), via Google Fonts.
 
 ### Frontend: build do hero 3D
 

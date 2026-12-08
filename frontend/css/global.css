@@ -1,7 +1,7 @@
 /* =============================================
    GLOBAL.CSS — Sistema visual Sua Essência
    Preto, marfim, cetim e champagne; acentos em
-   rose gold e âmbar. Bodoni Moda + Instrument Sans.
+   rose gold e âmbar. Tipografia: Inter.
    ============================================= */
 
 :root {
@@ -10,7 +10,7 @@
   --carvao:     #16120e;   /* superfícies escuras elevadas */
   --tinta:      #1b1713;   /* texto sobre claro */
   --tinta-md:   #574c41;
-  --tinta-lt:   #85786a;
+  --tinta-lt:   #6e6256;   /* contraste AA sobre marfim */
   --marfim:     #f2ebdf;
   --marfim-lt:  #f8f4ec;
   --cetim:      #e4d6c2;
@@ -23,8 +23,9 @@
   --linha-esc:  rgba(242, 235, 223, .16);
 
   /* Tipo — escala modular 1.25 sobre 17px */
-  --serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', serif;
-  --sans:  'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --display: var(--sans);   /* títulos: mesma família, peso maior e espaçamento justo */
+  --peso-titulo: 500;
   --t-0: .8125rem;   /* 13 */
   --t-1: .9375rem;   /* 15 */
   --t-2: 1.0625rem;  /* 17 corpo */
@@ -52,7 +53,9 @@ body {
   line-height: 1.6;
   background: var(--marfim);
   color: var(--tinta);
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 /* Granulação sutil sobre toda a página */
@@ -81,12 +84,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ── Tipografia ── */
 .titulo-secao {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: var(--t-6);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -.01em;
-  font-optical-sizing: auto;
+  font-weight: var(--peso-titulo);
+  line-height: 1.05;
+  letter-spacing: -.03em;
 }
 .lead {
   font-size: var(--t-3);
@@ -141,7 +143,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .marca {
   justify-self: center;
-  font-family: var(--serif); font-size: 1.6rem; font-weight: 500; letter-spacing: .02em;
+  font-family: var(--display); font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em;
   line-height: 1; text-decoration: none; white-space: nowrap;
 }
 .nav-principal { display: flex; gap: 28px; list-style: none; }
@@ -183,7 +185,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
     transition: opacity .3s var(--ease), transform .3s var(--ease), visibility .3s;
   }
   .nav-principal.aberto { opacity: 1; transform: none; visibility: visible; }
-  .nav-principal a { display: block; padding: 14px 0; font-family: var(--serif); font-size: var(--t-4); border-bottom: 1px solid var(--linha); opacity: 1; }
+  .nav-principal a { display: block; padding: 14px 0; font-family: var(--display); font-size: var(--t-4); font-weight: 500; letter-spacing: -.02em; border-bottom: 1px solid var(--linha); opacity: 1; }
   .acao .rotulo { display: none; }
 }
 
@@ -193,8 +195,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding-bottom: clamp(48px, 7vw, 96px);
 }
 .abertura h1 {
-  font-family: var(--serif); font-weight: 400; font-size: var(--t-7);
-  line-height: .95; letter-spacing: -.02em; max-width: 12ch;
+  font-family: var(--display); font-weight: var(--peso-titulo); font-size: var(--t-7);
+  line-height: 1; letter-spacing: -.045em; max-width: 12ch;
 }
 .abertura .lead { margin-top: 28px; }
 
@@ -213,7 +215,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .card:hover .card-midia img { transform: scale(1.04); }
 .card-vazio {
   width: 100%; height: 100%; display: grid; place-items: center;
-  font-family: var(--serif); font-size: 4rem; color: var(--cetim-dk);
+  font-family: var(--display); font-size: 4rem; font-weight: 300; color: var(--cetim-dk);
   background: radial-gradient(120% 90% at 50% 30%, var(--marfim-lt), var(--cetim));
 }
 .selos { position: absolute; top: 12px; left: 12px; right: 56px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 2; }
@@ -238,7 +240,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .card-info { padding-top: 14px; display: grid; gap: 2px; }
 .card-cat { font-size: var(--t-0); color: var(--tinta-lt); }
 .card-nome {
-  font-family: var(--serif); font-size: var(--t-3); font-weight: 400; line-height: 1.2;
+  font-family: var(--display); font-size: var(--t-3); font-weight: 500; line-height: 1.25; letter-spacing: -.015em;
   text-decoration: none;
 }
 .card-nome:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
@@ -276,7 +278,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   display: flex; align-items: center; justify-content: space-between;
   padding: 22px 28px; border-bottom: 1px solid var(--linha);
 }
-.sacola-topo h2 { font-family: var(--serif); font-weight: 400; font-size: var(--t-4); }
+.sacola-topo h2 { font-family: var(--display); font-weight: var(--peso-titulo); letter-spacing: -.02em; font-size: var(--t-4); }
 .fechar {
   width: 44px; height: 44px; border-radius: 50%; border: 0; background: none; cursor: pointer;
   display: grid; place-items: center;
@@ -285,14 +287,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .fechar svg { width: 22px; height: 22px; }
 .sacola-corpo { flex: 1; overflow-y: auto; padding: 8px 28px 24px; overscroll-behavior: contain; }
 .sacola-vazia { padding: 48px 0; text-align: center; }
-.sacola-vazia p { font-family: var(--serif); font-size: var(--t-4); line-height: 1.2; margin-bottom: 8px; }
+.sacola-vazia p { font-family: var(--display); font-weight: 500; letter-spacing: -.02em; font-size: var(--t-4); line-height: 1.2; margin-bottom: 8px; }
 .sacola-vazia span { color: var(--tinta-md); display: block; margin-bottom: 28px; }
 .item {
   display: grid; grid-template-columns: 76px 1fr auto; gap: 16px; align-items: start;
   padding: 18px 0; border-bottom: 1px solid var(--linha);
 }
 .item-img { width: 76px; aspect-ratio: 4/5; object-fit: cover; background: var(--cetim); }
-.item-nome { font-family: var(--serif); font-size: var(--t-2); line-height: 1.25; }
+.item-nome { font-family: var(--display); font-size: var(--t-2); font-weight: 500; line-height: 1.25; }
 .item-cat { font-size: var(--t-0); color: var(--tinta-lt); }
 .qtd {
   margin-top: 10px; display: inline-flex; align-items: center;
@@ -313,7 +315,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .sacola-pe { border-top: 1px solid var(--linha); padding: 20px 28px 28px; display: grid; gap: 14px; background: var(--marfim); }
 .subtotal { display: flex; justify-content: space-between; align-items: baseline; }
-.subtotal strong { font-family: var(--serif); font-size: var(--t-4); font-weight: 400; font-variant-numeric: tabular-nums; }
+.subtotal strong { font-family: var(--display); font-size: var(--t-4); font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .nota-frete { font-size: var(--t-0); color: var(--tinta-md); }
 
 .campos { display: grid; gap: 12px; }
@@ -373,14 +375,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 40px;
   padding-bottom: clamp(56px, 8vw, 96px);
 }
-.rodape-grade h2 { font-family: var(--serif); font-weight: 400; font-size: var(--t-4); line-height: 1.2; max-width: 14em; }
+.rodape-grade h2 { font-family: var(--display); font-weight: 500; letter-spacing: -.02em; font-size: var(--t-4); line-height: 1.2; max-width: 14em; }
 .rodape-grade h3 { font-size: var(--t-1); font-weight: 500; color: var(--champagne); margin-bottom: 14px; }
 .rodape-grade ul { list-style: none; display: grid; gap: 10px; }
 .rodape-grade a { text-decoration: none; color: rgba(242,235,223,.72); font-size: var(--t-1); }
 .rodape-grade a:hover { color: var(--marfim); }
 .rodape-marca {
-  font-family: var(--serif); font-weight: 400; line-height: 1; letter-spacing: -.03em;
-  font-size: min(15.2vw, 15rem); white-space: nowrap; color: var(--marfim);
+  font-family: var(--display); font-weight: 600; line-height: 1; letter-spacing: -.055em;
+  font-size: min(14.6vw, 15rem); white-space: nowrap; color: var(--marfim);
   margin: 0 0 -.12em -.04em;
 }
 .rodape-base {
@@ -393,4 +395,78 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ── Movimento reduzido ── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* =============================================
+   MOBILE — Safari (iOS) e Chrome (Android)
+   ============================================= */
+html { -webkit-tap-highlight-color: transparent; }
+a, button, label, select, summary, input[type="checkbox"], input[type="radio"] { touch-action: manipulation; }
+
+/* Áreas seguras (notch, barra de gestos) — exige viewport-fit=cover */
+.topo-inner, .container {
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+}
+.atendimento { right: max(20px, env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); }
+.aviso { bottom: calc(28px + env(safe-area-inset-bottom)); max-width: calc(100vw - 32px); text-align: center; }
+.sacola-topo { padding-top: max(22px, env(safe-area-inset-top)); }
+.sacola-pe { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+
+/* Em telas de toque o :hover "gruda" depois do toque: neutraliza os principais */
+@media (hover: none) {
+  .card:hover .card-midia img { transform: none; }
+  .favoritar:hover { background: rgba(248, 244, 236, .85); transform: none; }
+  .add:hover { background: transparent; color: inherit; border-color: var(--linha); }
+  .add.ok { background: var(--champagne); border-color: var(--champagne); color: var(--preto); }
+  .btn-linha:hover { background: transparent; color: var(--tinta); }
+  .btn-claro:hover { background: var(--marfim); }
+  .link-sublinhado:hover { background-size: 100% 1px; }
+  .acao:hover, .fechar:hover { background: none; }
+  .acao:active, .fechar:active { background: rgba(127, 110, 90, .16); }
+  .btn:active, .add:active, .chip:active { opacity: .85; }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --t-0: .875rem;   /* 14 — legendas legíveis no celular */
+    --t-1: 1rem;      /* 16 */
+    --t-3: 1.1875rem; /* 19 */
+    --t-4: 1.5rem;    /* 24 */
+    --nav-h: 64px;
+  }
+  body { line-height: 1.55; }
+  /* granulação desligada: custa desempenho no Safari e reduz o contraste do texto */
+  body::after { display: none; }
+
+  /* iOS dá zoom em campos com fonte < 16px */
+  input, select, textarea, .campo input, .campo select, .campo textarea { font-size: 16px; }
+  .campo input, .campo select { height: 50px; }
+  .campos-linha { grid-template-columns: 1fr; }
+
+  .lead { font-size: var(--t-2); }
+  .btn { min-height: 50px; padding: 0 22px; white-space: normal; text-align: center; line-height: 1.25; }
+
+  .acao { height: 44px; min-width: 44px; justify-content: center; padding: 0 10px; }
+  .favoritar { width: 44px; height: 44px; top: 6px; right: 6px; }
+  .selos { right: 54px; }
+  .selo { font-size: 12px; padding: 4px 9px; }
+
+  .add { height: 44px; width: 100%; justify-content: center; font-size: var(--t-1); }
+  .card-info { padding-top: 12px; gap: 4px; }
+  .card-cat { font-size: 13px; }
+
+  .sacola { width: 100vw; }
+  .sacola-topo { padding-left: 20px; padding-right: 16px; }
+  .sacola-corpo { padding: 4px 20px 20px; }
+  .sacola-pe { padding-left: 20px; padding-right: 20px; gap: 12px; }
+  .item { grid-template-columns: 64px 1fr auto; gap: 12px; }
+  .item-img { width: 64px; }
+  .qtd button { width: 40px; height: 40px; }
+  .remover { padding: 8px 0; margin-top: 4px; }
+  .pagamento label { height: 50px; }
+
+  .rodape-grade { gap: 32px 24px; }
+  .rodape-grade a { display: inline-block; padding: 4px 0; }
+  .rodape-base { flex-direction: column; gap: 8px; }
 }

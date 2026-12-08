@@ -391,10 +391,15 @@ function texturaRotulo() {
   const x = c.getContext('2d');
   x.fillStyle = '#fff';
   x.textAlign = 'center';
-  x.font = '500 120px "Bodoni Moda", serif';
-  if ('letterSpacing' in x) x.letterSpacing = '18px';
+  if ('letterSpacing' in x) x.letterSpacing = '14px';
+  // Inter é mais larga que a serifa anterior: reduz até caber com folga no rótulo
+  let tam = 112;
+  do {
+    x.font = `600 ${tam}px Inter, system-ui, sans-serif`;
+    tam -= 4;
+  } while (x.measureText('SUA ESSÊNCIA').width > 940 && tam > 56);
   x.fillText('SUA ESSÊNCIA', 512, 170);
-  x.font = '400 40px "Instrument Sans", sans-serif';
+  x.font = '400 40px Inter, system-ui, sans-serif';
   if ('letterSpacing' in x) x.letterSpacing = '10px';
   x.fillText('eau de parfum', 512, 262);
   const t = new CanvasTexture(c);

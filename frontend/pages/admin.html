@@ -2,12 +2,12 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src https://suaessencia-api.onrender.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <title>Dashboard — Sua Essência Admin</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/jpeg" href="../logoOficial.jpeg">
   <style>
     /* Mesma paleta do site (ver css/global.css) */
@@ -21,7 +21,7 @@
       --trans:    all .25s cubic-bezier(.4,0,.2,1);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Instrument Sans', sans-serif; background: var(--areia); color: var(--texto); min-height: 100vh; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--areia); color: var(--texto); min-height: 100vh; }
 
     /* ── LOGIN ── */
     #loginScreen {
@@ -34,7 +34,7 @@
       box-shadow: 0 20px 60px rgba(0,0,0,.4);
     }
     .login-logo {
-      font-family: 'Bodoni Moda', serif;
+      font-family: 'Inter', system-ui, sans-serif;
       font-size: 1.8rem; text-align: center; margin-bottom: 8px;
     }
     .login-logo span:first-child { color: #999; font-style: italic; font-weight: 300; }
@@ -45,14 +45,14 @@
     .form-field input {
       width: 100%; padding: 11px 14px;
       border: 1.5px solid var(--bege); border-radius: 4px;
-      font-family: 'Instrument Sans', sans-serif; font-size: .92rem;
+      font-family: 'Inter', system-ui, sans-serif; font-size: .92rem;
       color: var(--texto); outline: none; transition: var(--trans);
     }
     .form-field input:focus { border-color: var(--champagne); box-shadow: 0 0 0 3px rgba(201,169,107,.12); }
     .btn-login {
       width: 100%; padding: 13px;
       background: var(--tinta); color: var(--branco); border: none; border-radius: 4px;
-      font-family: 'Instrument Sans', sans-serif; font-size: .85rem; letter-spacing: .14em;
+      font-family: 'Inter', system-ui, sans-serif; font-size: .85rem; letter-spacing: .14em;
       text-transform: uppercase; cursor: pointer; transition: var(--trans); margin-top: 8px;
     }
     .btn-login:hover { background: var(--tinta-hover); }
@@ -70,13 +70,13 @@
     }
     .sidebar-logo {
       padding: 24px 20px; border-bottom: 1px solid rgba(255,255,255,.08);
-      font-family: 'Bodoni Moda', serif; font-size: 1.3rem;
+      font-family: 'Inter', system-ui, sans-serif; font-size: 1.3rem;
     }
     .sidebar-logo span:first-child { color: rgba(255,255,255,.6); font-style: italic; font-weight: 300; }
     .sidebar-logo span:last-child  { color: var(--champagne); font-weight: 600; }
     .sidebar-badge {
       display: block; font-size: .6rem; letter-spacing: .16em; text-transform: uppercase;
-      color: rgba(255,255,255,.3); margin-top: 4px; font-family: 'Instrument Sans', sans-serif;
+      color: rgba(255,255,255,.3); margin-top: 4px; font-family: 'Inter', system-ui, sans-serif;
     }
     .sidebar-nav { flex: 1; padding: 16px 0; }
     .nav-item {
@@ -93,7 +93,7 @@
     .btn-logout {
       width: 100%; padding: 9px; background: rgba(255,255,255,.06);
       border: 1px solid rgba(255,255,255,.1); border-radius: 4px;
-      color: rgba(255,255,255,.45); font-family: 'Instrument Sans', sans-serif;
+      color: rgba(255,255,255,.45); font-family: 'Inter', system-ui, sans-serif;
       font-size: .78rem; letter-spacing: .1em; cursor: pointer; transition: var(--trans);
     }
     .btn-logout:hover { background: rgba(192,57,43,.3); color: #ff8070; }
@@ -107,7 +107,7 @@
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 28px;
     }
-    .page-header h1 { font-family: 'Bodoni Moda', serif; font-size: 1.8rem; font-weight: 400; color: var(--tinta); }
+    .page-header h1 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.8rem; font-weight: 400; color: var(--tinta); }
     .page-header p  { font-size: .8rem; color: var(--texto-lt); margin-top: 3px; }
 
     /* ── CARDS ESTATÍSTICAS ── */
@@ -121,7 +121,7 @@
     .stat-card.warn   { border-left-color: var(--warn); }
     .stat-card.success{ border-left-color: var(--success); }
     .stat-label { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--texto-lt); margin-bottom: 6px; }
-    .stat-value { font-family: 'Bodoni Moda', serif; font-size: 2rem; font-weight: 600; color: var(--tinta); }
+    .stat-value { font-family: 'Inter', system-ui, sans-serif; font-size: 2rem; font-weight: 600; color: var(--tinta); }
 
     /* ── TOOLBAR ── */
     .toolbar {
@@ -132,17 +132,17 @@
     .toolbar input {
       flex: 1; min-width: 200px; padding: 9px 14px;
       border: 1.5px solid var(--bege); border-radius: 4px;
-      font-family: 'Instrument Sans', sans-serif; font-size: .88rem; outline: none; transition: var(--trans);
+      font-family: 'Inter', system-ui, sans-serif; font-size: .88rem; outline: none; transition: var(--trans);
     }
     .toolbar input:focus { border-color: var(--champagne); }
     .filter-select {
       padding: 9px 14px; border: 1.5px solid var(--bege); border-radius: 4px;
-      font-family: 'Instrument Sans', sans-serif; font-size: .85rem;
+      font-family: 'Inter', system-ui, sans-serif; font-size: .85rem;
       color: var(--texto); outline: none; background: var(--branco); cursor: pointer;
     }
     .btn-add {
       padding: 10px 22px; background: var(--tinta); color: var(--branco);
-      border: none; border-radius: 4px; font-family: 'Instrument Sans', sans-serif;
+      border: none; border-radius: 4px; font-family: 'Inter', system-ui, sans-serif;
       font-size: .82rem; letter-spacing: .12em; text-transform: uppercase;
       cursor: pointer; transition: var(--trans); white-space: nowrap;
     }
@@ -174,7 +174,7 @@
     .tags { display: flex; gap: 4px; flex-wrap: wrap; }
     .btn-sm {
       padding: 6px 12px; border: none; border-radius: 3px;
-      font-family: 'Instrument Sans', sans-serif; font-size: .72rem; letter-spacing: .08em;
+      font-family: 'Inter', system-ui, sans-serif; font-size: .72rem; letter-spacing: .08em;
       cursor: pointer; transition: var(--trans);
     }
     .btn-edit    { background: #eef2ff; color: #3730a3; }
@@ -200,7 +200,7 @@
       box-shadow: 0 24px 60px rgba(0,0,0,.4);
     }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
-    .modal-header h2 { font-family: 'Bodoni Moda', serif; font-size: 1.5rem; font-weight: 400; color: var(--tinta); }
+    .modal-header h2 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.5rem; font-weight: 400; color: var(--tinta); }
     .btn-close { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--texto-lt); }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .form-group { margin-bottom: 18px; }
@@ -208,7 +208,7 @@
     .form-group input, .form-group select, .form-group textarea {
       width: 100%; padding: 10px 13px;
       border: 1.5px solid var(--bege); border-radius: 4px;
-      font-family: 'Instrument Sans', sans-serif; font-size: .9rem; color: var(--texto); outline: none; transition: var(--trans);
+      font-family: 'Inter', system-ui, sans-serif; font-size: .9rem; color: var(--texto); outline: none; transition: var(--trans);
     }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--champagne); }
     .form-group textarea { resize: vertical; min-height: 90px; }
@@ -219,13 +219,13 @@
     .btn-cancel {
       padding: 10px 22px; background: transparent; color: var(--texto-lt);
       border: 1.5px solid var(--bege); border-radius: 4px;
-      font-family: 'Instrument Sans', sans-serif; font-size: .82rem; cursor: pointer; transition: var(--trans);
+      font-family: 'Inter', system-ui, sans-serif; font-size: .82rem; cursor: pointer; transition: var(--trans);
     }
     .btn-cancel:hover { background: var(--bege); }
     .btn-save {
       padding: 10px 28px; background: var(--tinta); color: var(--branco);
       border: none; border-radius: 4px;
-      font-family: 'Instrument Sans', sans-serif; font-size: .82rem; letter-spacing: .12em;
+      font-family: 'Inter', system-ui, sans-serif; font-size: .82rem; letter-spacing: .12em;
       text-transform: uppercase; cursor: pointer; transition: var(--trans);
     }
     .btn-save:hover { background: var(--tinta-hover); }

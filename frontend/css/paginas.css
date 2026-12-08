@@ -40,9 +40,9 @@
 
 .produto-info { position: sticky; top: calc(var(--nav-h) + 32px); display: grid; gap: 22px; }
 .produto-cat { font-size: var(--t-1); color: var(--tinta-md); }
-.produto-nome { font-family: var(--serif); font-weight: 400; font-size: var(--t-6); line-height: 1; letter-spacing: -.015em; }
+.produto-nome { font-family: var(--display); font-weight: var(--peso-titulo); font-size: var(--t-6); line-height: 1.05; letter-spacing: -.035em; }
 .produto-preco { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.produto-preco strong { font-family: var(--serif); font-weight: 400; font-size: var(--t-5); font-variant-numeric: tabular-nums; }
+.produto-preco strong { font-family: var(--display); font-weight: 600; letter-spacing: -.02em; font-size: var(--t-5); font-variant-numeric: tabular-nums; }
 .produto-preco s { color: var(--tinta-lt); }
 .produto-preco .selo { align-self: center; }
 .pix { font-size: var(--t-1); color: var(--tinta-md); margin-top: -12px; }
@@ -50,19 +50,19 @@
 .comprar .qtd { margin: 0; height: 52px; }
 .comprar .qtd button { width: 44px; height: 50px; }
 .comprar .favoritar { position: static; width: 52px; height: 52px; border: 1px solid var(--linha); background: transparent; }
-.produto-desc { font-family: var(--serif); font-size: var(--t-3); line-height: 1.65; color: var(--tinta-md); padding-top: 22px; border-top: 1px solid var(--linha); max-width: 32em; white-space: pre-line; }
+.produto-desc { font-family: var(--sans); font-size: var(--t-2); line-height: 1.7; color: var(--tinta-md); padding-top: 22px; border-top: 1px solid var(--linha); max-width: 32em; white-space: pre-line; }
 .passos { display: grid; gap: 14px; padding-top: 22px; border-top: 1px solid var(--linha); }
 .passos-lista { list-style: none; counter-reset: passo; display: grid; gap: 12px; }
 .passos h2 { font-size: var(--t-1); font-weight: 500; }
 .passos li { counter-increment: passo; display: grid; grid-template-columns: 28px 1fr; font-size: var(--t-1); color: var(--tinta-md); }
-.passos li::before { content: counter(passo); font-family: var(--serif); font-size: var(--t-3); line-height: 1.1; color: var(--tinta); }
+.passos li::before { content: counter(passo); font-family: var(--display); font-weight: 600; font-size: var(--t-3); line-height: 1.1; color: var(--tinta); }
 
 .relacionados { padding-bottom: clamp(96px, 12vw, 160px); }
 .relacionados h2 { margin-bottom: 40px; font-size: var(--t-5); }
 .relacionados .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 .estado { padding: 160px 0; text-align: center; }
-.estado p { font-family: var(--serif); font-size: var(--t-5); margin-bottom: 12px; }
+.estado p { font-family: var(--display); font-weight: 500; letter-spacing: -.02em; font-size: var(--t-5); margin-bottom: 12px; }
 .estado span { display: block; color: var(--tinta-md); margin-bottom: 28px; }
 
 @media (max-width: 900px) {
@@ -80,11 +80,11 @@
 .sobre-foto { aspect-ratio: 1; overflow: hidden; background: var(--cetim); position: sticky; top: calc(var(--nav-h) + 32px); }
 .sobre-foto img { width: 100%; height: 100%; object-fit: cover; }
 .sobre-texto h2 { margin-bottom: 32px; }
-.sobre-texto p { font-family: var(--serif); font-size: var(--t-3); line-height: 1.7; color: var(--tinta-md); max-width: 30em; }
+.sobre-texto p { font-family: var(--sans); font-size: var(--t-3); line-height: 1.65; color: var(--tinta-md); max-width: 30em; }
 .sobre-texto p + p { margin-top: 1.1em; }
 .valores { border-top: 1px solid var(--linha); padding: clamp(72px, 9vw, 120px) 0 clamp(96px, 12vw, 160px); }
 .valores-lista { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 64px); margin-top: 48px; }
-.valores-lista h3 { font-family: var(--serif); font-weight: 400; font-size: var(--t-4); margin-bottom: 12px; }
+.valores-lista h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.02em; font-size: var(--t-4); margin-bottom: 12px; }
 .valores-lista p { color: var(--tinta-md); max-width: 24em; }
 @media (max-width: 860px) {
   .sobre { grid-template-columns: 1fr; }
@@ -99,11 +99,30 @@
   display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center;
   padding: 26px 0; border-bottom: 1px solid var(--linha); text-decoration: none;
 }
-.canais strong { font-family: var(--serif); font-weight: 400; font-size: var(--t-5); line-height: 1.1; }
+.canais strong { font-family: var(--display); font-weight: 500; letter-spacing: -.03em; font-size: var(--t-5); line-height: 1.1; }
 .canais span { grid-column: 1; color: var(--tinta-md); font-size: var(--t-1); }
 .canais svg { grid-column: 2; grid-row: 1 / 3; width: 28px; height: 28px; transition: transform .35s var(--ease); }
 .canais a:hover svg { transform: translate(4px, -4px); }
 .formulario { background: var(--marfim-lt); padding: clamp(28px, 4vw, 48px); display: grid; gap: 18px; border: 1px solid var(--linha); }
-.formulario h2 { font-family: var(--serif); font-weight: 400; font-size: var(--t-4); }
+.formulario h2 { font-family: var(--display); font-weight: var(--peso-titulo); letter-spacing: -.02em; font-size: var(--t-4); }
 .formulario .campo select { appearance: none; background: var(--marfim-lt) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231b1713' stroke-width='2'><path d='m6 9 6 6 6-6'/></svg>") no-repeat right 14px center; }
 @media (max-width: 860px) { .contato { grid-template-columns: 1fr; } }
+
+/* ── Mobile ── */
+@media (max-width: 760px) {
+  .trilha-nav { padding-top: 20px; }
+  .produto { padding-top: 16px; gap: 28px; }
+  .produto-info { gap: 18px; }
+  .seta { width: 44px; height: 44px; }
+  .seta-ant { left: 10px; } .seta-prox { right: 10px; }
+  .miniaturas { overflow-x: auto; scrollbar-width: none; }
+  .miniaturas::-webkit-scrollbar { display: none; }
+  .miniaturas button { flex: 0 0 64px; width: 64px; }
+  .comprar { grid-template-columns: auto 1fr auto; gap: 8px; }
+  .comprar .btn { padding: 0 14px; }
+  .sobre-texto p { font-size: var(--t-2); }
+  .canais a { padding: 20px 0; }
+  .canais strong { font-size: var(--t-4); overflow-wrap: anywhere; }
+  .formulario { padding: 24px 20px; margin: 0 calc(var(--gutter) * -1); border-left: 0; border-right: 0; }
+  .estado { padding: 112px 0; }
+}
