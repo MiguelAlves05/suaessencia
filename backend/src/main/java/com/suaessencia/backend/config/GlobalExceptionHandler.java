@@ -1,5 +1,6 @@
 package com.suaessencia.backend.config;
 
+import com.suaessencia.backend.exception.ArmazenamentoException;
 import com.suaessencia.backend.exception.ProdutoNaoEncontradoException;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
@@ -44,6 +45,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ProdutoNaoEncontradoException.class)
     public ResponseEntity<Map<String, Object>> handleNotFound(ProdutoNaoEncontradoException ex) {
         return erro(HttpStatus.NOT_FOUND, "Produto não encontrado");
+    }
+
+    @ExceptionHandler(ArmazenamentoException.class)
+    public ResponseEntity<Map<String, Object>> handleArmazenamento(ArmazenamentoException ex) {
+        return erro(ex.isNaoConfigurado() ? HttpStatus.SERVICE_UNAVAILABLE : HttpStatus.BAD_GATEWAY,
+                ex.getMessage());
     }
 
     @ExceptionHandler(NoResourceFoundException.class)

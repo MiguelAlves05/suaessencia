@@ -80,6 +80,10 @@ const ProdutosAPI = {
   atualizar: (id, data) => apiFetch(`/api/produtos/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify(data) }),
   alternarDisponibilidade: (id) => apiFetch(`/api/produtos/${encodeURIComponent(id)}/disponibilidade`, { method: 'PATCH' }),
   deletar: (id)         => apiFetch(`/api/produtos/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  // Envia o arquivo da imagem (Blob) e recebe { url } com o link público dela
+  enviarImagem: (blob)  => apiFetch('/api/produtos/admin/imagens', {
+    method: 'POST', headers: { 'Content-Type': blob.type }, body: blob,
+  }),
 };
 
 /* ── AUTH ── */

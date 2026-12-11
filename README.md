@@ -221,8 +221,13 @@ http://127.0.0.1:5500/frontend/pages/admin.html
 | `ADMIN_PASSWORD` | Senha forte (12+ caracteres) |
 | `CORS_ALLOWED_ORIGINS` | `https://suaessenciaperfumaria.com.br,https://www.suaessenciaperfumaria.com.br` |
 | `TRUST_PROXY` | `true` (o Render fica atrás de um proxy; ver "Segurança") |
+| `SUPABASE_URL` | `https://<projeto>.supabase.co` (upload de imagens) |
+| `SUPABASE_SERVICE_KEY` | Chave secreta do Supabase (*secret key* ou a antiga *service_role*). Nunca vai para o frontend |
+| `SUPABASE_BUCKET` | Opcional. Nome do bucket público das imagens (padrão: `produtos`) |
 
-A porta vem da variável `PORT`, que o próprio Render define. Os arquivos `application*.properties` não vão para a imagem: em produção tudo vem dessas variáveis.
+A porta vem da variável `PORT`, que o próprio Render define.
+
+**Upload de imagens:** o admin envia a foto escolhida no computador para `POST /api/produtos/admin/imagens` (só admin, até 5 MB, apenas JPG/PNG/WebP conferidos pelos bytes do arquivo). O backend grava no **Supabase Storage**, no bucket público `produtos`, e devolve o link, que é salvo no produto como antes. Antes de enviar, o navegador reduz a foto para no máximo 1600 px em WebP. Sem `SUPABASE_URL`/`SUPABASE_SERVICE_KEY`, o app funciona normalmente e só o botão de upload responde que não está configurado; colar links continua funcionando. Os arquivos `application*.properties` não vão para a imagem: em produção tudo vem dessas variáveis.
 
 ### Frontend → GitHub Pages
 1. Em **Settings → Pages** do repositório, publique a branch `main` (pasta raiz)

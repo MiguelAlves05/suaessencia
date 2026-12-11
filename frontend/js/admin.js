@@ -52,6 +52,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target.tagName === 'IMG') e.target.style.display = 'none';
   }, true);
 
+  configurarCamposImagem();
+
   if (AuthAPI.isLoggedIn()) mostrarApp();
 });
 
@@ -233,6 +235,10 @@ function abrirModal(p = null) {
   $('fDestaque').checked  = p?.destaque ?? false;
   $('fPromocao').checked  = p?.promocao ?? false;
   $('fDisponivel').checked = p?.disponivel ?? true;
+  sessaoModal++;
+  envioPendentes = 0;
+  atualizarBotaoSalvar();
+  document.querySelectorAll('.campo-imagem').forEach(c => { setStatus(c, ''); atualizarPrevia(c); });
   $('modalOverlay').classList.add('open');
 }
 
@@ -240,6 +246,148 @@ function fecharModal() {
   $('modalOverlay').classList.remove('open');
   $('produtoForm').reset();
   editandoId = null;
+  sessaoModal++;          // uploads ainda em andamento não mexem mais no formulário
+  envioPendentes = 0;
+  atualizarBotaoSalvar();
+  document.querySelectorAll('.campo-imagem').forEach(c => { setStatus(c, ''); atualizarPrevia(c); });
+}
+
+/* ── IMAGENS (upload do computador) ── */
+const IMG_LADO_MAX = 1600;               // px no maior lado
+const IMG_QUALIDADE = 0.85;
+const IMG_BYTES_MAX = 5 * 1024 * 1024;   // mesmo limite do backend
+let envioPendentes = 0;
+let sessaoModal = 0;
+
+function configurarCamposImagem() {
+  document.querySelectorAll('.campo-imagem').forEach(campo => {
+    const inputUrl = $(campo.dataset.campo);
+    const inputArquivo = campo.querySelector('[data-arquivo]');
+    const img = campo.querySelector('.imagem-previa img');
+
+    campo.querySelector('[data-escolher]').addEventListener('click', () => inputArquivo.click());
+    campo.querySelector('[data-remover]').addEventListener('click', () => {
+      inputUrl.value = '';
+      setStatus(campo, '');
+      atualizarPrevia(campo);
+    });
+    inputUrl.addEventListener('input', () => { setStatus(campo, ''); atualizarPrevia(campo); });
+    img.addEventListener('error', () => {
+      img.hidden = true;
+      if (inputUrl.value.trim()) setStatus(campo, 'Não foi possível exibir essa imagem.', 'erro');
+    });
+    inputArquivo.addEventListener('change', () => {
+      const arquivo = inputArquivo.files && inputArquivo.files[0];
+      inputArquivo.value = '';   // permite escolher o mesmo arquivo de novo
+      if (arquivo) enviarArquivo(campo, arquivo);
+    });
+  });
+}
+
+function atualizarPrevia(campo) {
+  const url = safeUrl($(campo.dataset.campo).value.trim());
+  const img = campo.querySelector('.imagem-previa img');
+  if (url) {
+    if (img.getAttribute('src') !== url) img.src = url;
+    img.hidden = false;
+  } else {
+    img.removeAttribute('src');
+    img.hidden = true;
+  }
+  campo.querySelector('[data-remover]').hidden = !$(campo.dataset.campo).value.trim();
+}
+
+function setStatus(campo, msg, tipo = '') {
+  const el = campo.querySelector('.imagem-status');
+  el.textContent = msg;
+  el.className = 'imagem-status' + (tipo ? ' ' + tipo : '');
+}
+
+function atualizarBotaoSalvar() {
+  const btn = $('produtoForm').querySelector('button[type=submit]');
+  btn.disabled = envioPendentes > 0;
+  btn.textContent = envioPendentes > 0 ? 'Aguarde o envio da imagem...' : 'Salvar Produto';
+}
+
+async function enviarArquivo(campo, arquivo) {
+  const sessao = sessaoModal;
+  const btnEscolher = campo.querySelector('[data-escolher]');
+  btnEscolher.disabled = true;
+  envioPendentes++;
+  atualizarBotaoSalvar();
+  setStatus(campo, 'Preparando imagem...');
+  try {
+    const blob = await prepararImagem(arquivo);
+    if (sessao !== sessaoModal) return;
+    setStatus(campo, `Enviando (${formatarTamanho(blob.size)})...`);
+    const { url } = await ProdutosAPI.enviarImagem(blob);
+    if (sessao !== sessaoModal) return;
+    if (!safeUrl(url)) throw new Error('Resposta inesperada do servidor');
+    $(campo.dataset.campo).value = url;
+    atualizarPrevia(campo);
+    setStatus(campo, 'Imagem enviada. Clique em "Salvar Produto" para concluir.', 'ok');
+  } catch (err) {
+    if (sessao !== sessaoModal) return;
+    if (err.status === 401) { sessaoExpirada(); return; }
+    const msg = err.status === 413 ? 'Imagem grande demais (máximo 5 MB).'
+              : err.status === 503 ? 'Upload ainda não configurado no servidor.'
+              : (err.message || 'Falha ao enviar a imagem.');
+    setStatus(campo, msg, 'erro');
+  } finally {
+    btnEscolher.disabled = false;
+    if (sessao === sessaoModal) {
+      envioPendentes = Math.max(envioPendentes - 1, 0);
+      atualizarBotaoSalvar();
+    }
+  }
+}
+
+/**
+ * Reduz a foto para no máximo 1600 px e converte para WebP (ou JPEG, se o navegador
+ * não gerar WebP). Uma foto de celular de 4 MB costuma cair para 150–400 KB.
+ */
+async function prepararImagem(arquivo) {
+  let bitmap;
+  try {
+    bitmap = await createImageBitmap(arquivo);
+  } catch {
+    throw new Error('Formato não suportado. Use uma imagem JPG, PNG ou WebP.');
+  }
+
+  const escala = Math.min(1, IMG_LADO_MAX / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(bitmap.width * escala);
+  canvas.height = Math.round(bitmap.height * escala);
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close?.();
+
+  let blob = await canvasParaBlob(canvas, 'image/webp');
+  if (!blob || blob.type !== 'image/webp') {
+    // JPEG não tem transparência: pinta o fundo de branco antes
+    ctx.globalCompositeOperation = 'destination-over';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    blob = await canvasParaBlob(canvas, 'image/jpeg');
+  }
+
+  // Se a conversão não ajudou (imagem já pequena e otimizada), envia o original
+  const originalAceito = /^image\/(jpeg|png|webp)$/.test(arquivo.type);
+  if (originalAceito && escala === 1 && (!blob || arquivo.size <= blob.size)) blob = arquivo;
+
+  if (!blob) throw new Error('Não foi possível processar a imagem.');
+  if (blob.size > IMG_BYTES_MAX) throw new Error('Imagem grande demais (máximo 5 MB).');
+  return blob;
+}
+
+function canvasParaBlob(canvas, tipo) {
+  return new Promise(resolve => canvas.toBlob(resolve, tipo, IMG_QUALIDADE));
+}
+
+function formatarTamanho(bytes) {
+  return bytes >= 1024 * 1024
+    ? (bytes / 1024 / 1024).toFixed(1).replace('.', ',') + ' MB'
+    : Math.max(1, Math.round(bytes / 1024)) + ' KB';
 }
 
 function editarProduto(id) {

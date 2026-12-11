@@ -4,9 +4,13 @@ import com.suaessencia.backend.config.AdminUserStore;
 import com.suaessencia.backend.config.GlobalExceptionHandler;
 import com.suaessencia.backend.config.SecurityConfig;
 import com.suaessencia.backend.controller.AuthController;
+import com.suaessencia.backend.controller.ImagemController;
+import com.suaessencia.backend.exception.ArmazenamentoException;
 import com.suaessencia.backend.controller.ProdutoController;
 import com.suaessencia.backend.exception.ProdutoNaoEncontradoException;
 import com.suaessencia.backend.service.ProdutoService;
+import com.suaessencia.backend.storage.ImagemStorageService;
+import com.suaessencia.backend.storage.TipoImagem;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,12 +24,14 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
 
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest(controllers = {ProdutoController.class, AuthController.class})
+@WebMvcTest(controllers = {ProdutoController.class, AuthController.class, ImagemController.class})
 @Import({SecurityConfig.class, JwtFilter.class, JwtUtil.class, AdminUserStore.class,
         LoginAttemptService.class, GlobalExceptionHandler.class, RequestSizeLimitFilter.class})
 @TestPropertySource(properties = {
@@ -41,6 +47,7 @@ class SecurityTest {
     @Autowired PasswordEncoder encoder;
     @Autowired LoginAttemptService loginAttempts;
     @MockitoBean ProdutoService service;
+    @MockitoBean ImagemStorageService storage;
 
     static final String PRODUTO_OK = """
         {"nome":"Oud","categoria":"Árabe","preco":10.5,"imagemUrl":"https://res.cloudinary.com/x.jpg"}""";
@@ -178,5 +185,68 @@ class SecurityTest {
         mvc.perform(post("/api/produtos").header("Authorization", token())
                 .contentType(MediaType.APPLICATION_JSON).content(grande))
            .andExpect(status().isPayloadTooLarge());
+    }
+
+    // ── Upload de imagens ──────────────────────────────────────────
+
+    static final String ROTA_UPLOAD = RequestSizeLimitFilter.ROTA_UPLOAD_IMAGEM;
+    static final byte[] PNG_MINIMO = {(byte) 0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 13, 'I', 'H', 'D', 'R'};
+
+    @Test void uploadExigeLogin() throws Exception {
+        mvc.perform(post(ROTA_UPLOAD).contentType(MediaType.IMAGE_PNG).content(PNG_MINIMO))
+           .andExpect(status().isUnauthorized());
+    }
+
+    @Test void uploadDeImagemValidaDevolveUrl() throws Exception {
+        String url = "https://abc.supabase.co/storage/v1/object/public/produtos/2026/12/x.png";
+        when(storage.enviar(any(), eq(TipoImagem.PNG))).thenReturn(url);
+        mvc.perform(post(ROTA_UPLOAD).header("Authorization", token())
+                .contentType(MediaType.IMAGE_PNG).content(PNG_MINIMO))
+           .andExpect(status().isCreated())
+           .andExpect(jsonPath("$.url").value(url));
+    }
+
+    @Test void uploadRecusaArquivoDisfarcado() throws Exception {
+        // SVG com Content-Type de PNG: a assinatura do arquivo não bate e ele é recusado
+        byte[] svg = "<svg xmlns='http://www.w3.org/2000/svg' onload='alert(1)'/>".getBytes();
+        mvc.perform(post(ROTA_UPLOAD).header("Authorization", token())
+                .contentType(MediaType.IMAGE_PNG).content(svg))
+           .andExpect(status().isBadRequest());
+        // Tipo fora da lista permitida
+        mvc.perform(post(ROTA_UPLOAD).header("Authorization", token())
+                .contentType("image/svg+xml").content(svg))
+           .andExpect(status().isUnsupportedMediaType());
+    }
+
+    @Test void uploadAceitaAte5MbERecusaAcima() throws Exception {
+        when(storage.enviar(any(), any())).thenReturn("https://abc.supabase.co/x.png");
+        byte[] medio = new byte[200_000];   // acima do limite comum de 64 KB, abaixo de 5 MB
+        System.arraycopy(PNG_MINIMO, 0, medio, 0, PNG_MINIMO.length);
+        mvc.perform(post(ROTA_UPLOAD).header("Authorization", token())
+                .contentType(MediaType.IMAGE_PNG).content(medio))
+           .andExpect(status().isCreated());
+
+        byte[] enorme = new byte[(int) RequestSizeLimitFilter.MAX_BYTES_IMAGEM + 1];
+        System.arraycopy(PNG_MINIMO, 0, enorme, 0, PNG_MINIMO.length);
+        mvc.perform(post(ROTA_UPLOAD).header("Authorization", token())
+                .contentType(MediaType.IMAGE_PNG).content(enorme))
+           .andExpect(status().isPayloadTooLarge());
+    }
+
+    @Test void limiteMaiorValeSoParaOUpload() throws Exception {
+        // 200 KB em outra rota continua recusado
+        String grande = "{\"nome\":\"" + "a".repeat(200_000) + "\"}";
+        mvc.perform(put("/api/produtos/1").header("Authorization", token())
+                .contentType(MediaType.APPLICATION_JSON).content(grande))
+           .andExpect(status().isPayloadTooLarge());
+    }
+
+    @Test void uploadSemConfiguracaoAvisaSemQuebrar() throws Exception {
+        when(storage.enviar(any(), any())).thenThrow(
+            new ArmazenamentoException(true, "Upload de imagens não configurado no servidor"));
+        mvc.perform(post(ROTA_UPLOAD).header("Authorization", token())
+                .contentType(MediaType.IMAGE_PNG).content(PNG_MINIMO))
+           .andExpect(status().isServiceUnavailable())
+           .andExpect(jsonPath("$.message").value("Upload de imagens não configurado no servidor"));
     }
 }
