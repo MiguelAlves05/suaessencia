@@ -358,9 +358,18 @@ async function prepararImagem(arquivo) {
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(bitmap.width * escala);
   canvas.height = Math.round(bitmap.height * escala);
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
   ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close?.();
+
+  const originalAceito = /^image\/(jpeg|png|webp)$/.test(arquivo.type);
+
+  // Alguns navegadores (proteção contra rastreamento, certos PNGs) desenham a imagem
+  // em branco sem avisar. Nesse caso envia o arquivo original em vez de uma imagem vazia.
+  if (canvasEmBranco(ctx, canvas.width, canvas.height)) {
+    if (originalAceito && arquivo.size <= IMG_BYTES_MAX) return arquivo;
+    throw new Error('Não foi possível processar essa imagem neste navegador. Tente salvá-la como JPG ou use outro navegador.');
+  }
 
   let blob = await canvasParaBlob(canvas, 'image/webp');
   if (!blob || blob.type !== 'image/webp') {
@@ -372,12 +381,42 @@ async function prepararImagem(arquivo) {
   }
 
   // Se a conversão não ajudou (imagem já pequena e otimizada), envia o original
-  const originalAceito = /^image\/(jpeg|png|webp)$/.test(arquivo.type);
   if (originalAceito && escala === 1 && (!blob || arquivo.size <= blob.size)) blob = arquivo;
 
   if (!blob) throw new Error('Não foi possível processar a imagem.');
   if (blob.size > IMG_BYTES_MAX) throw new Error('Imagem grande demais (máximo 5 MB).');
   return blob;
+}
+
+/**
+ * true se a imagem desenhada está vazia: quase tudo transparente ou de uma cor só.
+ * Usa tolerância porque o Brave (e outros navegadores com proteção contra rastreamento)
+ * acrescenta um leve "ruído" aos pixels, e aí uma imagem vazia não fica exatamente uniforme.
+ */
+function canvasEmBranco(ctx, largura, altura) {
+  let dados;
+  try {
+    dados = ctx.getImageData(0, 0, largura, altura).data;
+  } catch {
+    return false;   // sem acesso aos pixels: não dá para conferir, segue normal
+  }
+  const TOLERANCIA = 12;          // diferença por canal considerada "ruído"
+  const totalPixels = dados.length / 4;
+  // Confere cerca de 20 mil pixels espalhados, para não travar em fotos grandes
+  const passo = Math.max(1, Math.floor(totalPixels / 20000)) * 4;
+  const [r0, g0, b0, a0] = dados;
+  let amostras = 0, comConteudo = 0;
+  for (let i = 0; i < dados.length; i += passo) {
+    amostras++;
+    const a = dados[i + 3];
+    if (a < TOLERANCIA) continue;  // praticamente transparente
+    if (Math.abs(dados[i] - r0) > TOLERANCIA || Math.abs(dados[i + 1] - g0) > TOLERANCIA ||
+        Math.abs(dados[i + 2] - b0) > TOLERANCIA || Math.abs(a - a0) > TOLERANCIA) {
+      comConteudo++;
+    }
+  }
+  // Menos de 0,5% dos pixels com algo diferente = imagem vazia
+  return comConteudo < amostras * 0.005;
 }
 
 function canvasParaBlob(canvas, tipo) {
