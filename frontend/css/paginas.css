@@ -77,8 +77,9 @@
 .manifesto .abertura h1 { max-width: 14ch; }
 .manifesto .abertura .lead { color: rgba(242,235,223,.75); }
 .sobre { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(40px, 7vw, 120px); align-items: start; padding-top: clamp(88px, 11vw, 150px); padding-bottom: clamp(88px, 11vw, 150px); }
-.sobre-foto { aspect-ratio: 1; overflow: hidden; background: var(--cetim); position: sticky; top: calc(var(--nav-h) + 32px); }
-.sobre-foto img { width: 100%; height: 100%; object-fit: cover; }
+/* Segue o formato da logo (horizontal) e mostra a imagem inteira, sem cortar as laterais */
+.sobre-foto { aspect-ratio: 1302 / 910; overflow: hidden; background: #fdfcfb; position: sticky; top: calc(var(--nav-h) + 32px); }
+.sobre-foto img { width: 100%; height: 100%; object-fit: contain; }
 .sobre-texto h2 { margin-bottom: 32px; }
 .sobre-texto p { font-family: var(--sans); font-size: var(--t-3); line-height: 1.65; color: var(--tinta-md); max-width: 30em; }
 .sobre-texto p + p { margin-top: 1.1em; }
