@@ -226,8 +226,9 @@
 /* ── História ── */
 .historia { background: var(--preto); color: var(--marfim); padding: clamp(96px, 13vw, 180px) 0; overflow: hidden; }
 .historia-grade { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(40px, 7vw, 120px); align-items: center; }
-.historia-foto { overflow: hidden; aspect-ratio: 1; background: var(--carvao); }
-.historia-foto img { width: 100%; height: 118%; object-fit: cover; will-change: transform; }
+/* Segue o formato da logo (horizontal) e mostra a imagem inteira, sem cortar */
+.historia-foto { overflow: hidden; aspect-ratio: 1302 / 910; background: #fdfcfb; }
+.historia-foto img { width: 100%; height: 100%; object-fit: contain; }
 .historia-texto .titulo-secao { font-size: var(--t-6); }
 .historia-texto p { margin: 32px 0 36px; font-family: var(--sans); font-size: var(--t-3); line-height: 1.6; color: rgba(242,235,223,.78); max-width: 30em; }
 @media (max-width: 860px) { .historia-grade { grid-template-columns: 1fr; } .historia-foto { max-width: 420px; } }
